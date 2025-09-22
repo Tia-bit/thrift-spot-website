@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Thrift Spot - Sustainable Fashion & Preloved Wear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage-green: #9CAF88;
+            --warm-beige: #F5F1EB;
+            --terracotta: #D4A574;
+            --charcoal: #2C2C2C;
+            --cream: #FEFCF8;
+            --soft-taupe: #B8A99A;
+            --accent-gold: #C9A876;
+            --muted-olive: #8B956D;
+            --pearl-white: #FAF8F5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--charcoal);
+            background: linear-gradient(135deg, var(--pearl-white) 0%, var(--warm-beige) 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(250, 248, 245, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(156, 175, 136, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-circle {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--sage-green) 0%, var(--muted-olive) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--charcoal);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--sage-green);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cart-btn {
+            background: linear-gradient(135deg, var(--sage-green) 0%, var(--muted-olive) 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(156, 175, 136, 0.3);
+        }
+
+        .cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(156, 175, 136, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--pearl-white) 0%, var(--warm-beige) 50%, var(--cream) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--charcoal);
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--soft-taupe);
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--charcoal);
+            margin-bottom: 3rem;
+            opacity: 0.8;
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, var(--terracotta) 0%, var(--accent-gold) 100%);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border-radius: 35px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(212, 165, 116, 0.4);
+        }
+
+        /* Products Section */
+        .products {
+            padding: 6rem 0;
+            background: var(--cream);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--soft-taupe);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(44, 44, 44, 0.08);
+            transition: all 0.4s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(44, 44, 44, 0.12);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, var(--warm-beige) 0%, var(--pearl-white) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--soft-taupe);
+        }
+
+        .product-info {
+            padding: 2rem;
+        }
+
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--charcoal);
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            color: var(--soft-taupe);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            color: var(--terracotta);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: linear-gradient(135deg, var(--sage-green) 0%, var(--muted-olive) 100%);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(156, 175, 136, 0.3);
+        }
+
+        /* Cart */
+        .cart {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100vh;
+            background: white;
+            box-shadow: -10px 0 30px rgba(44, 44, 44, 0.1);
+            transition: right 0.4s ease;
+            z-index: 1001;
+            overflow-y: auto;
+        }
+
+        .cart.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 2.5rem 2rem;
+            background: linear-gradient(135deg, var(--sage-green) 0%, var(--muted-olive) 100%);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .close-cart:hover {
+            opacity: 0.7;
+        }
+
+        .cart-items {
+            padding: 1.5rem;
+            min-height: 200px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(156, 175, 136, 0.1);
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 500;
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-details {
+            color: var(--soft-taupe);
+            font-size: 0.9rem;
+        }
+
+        .remove-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .checkout-btn {
+            width: calc(100% - 3rem);
+            background: linear-gradient(135deg, var(--terracotta) 0%, var(--accent-gold) 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin: 1.5rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.3);
+        }
+
+        /* Payment Modal */
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 44, 44, 0.5);
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+
+        .payment-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 550px;
+            box-shadow: 0 20px 60px rgba(44, 44, 44, 0.2);
+        }
+
+        .payment-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .payment-method {
+            padding: 1.5rem;
+            border: 2px solid rgba(156, 175, 136, 0.2);
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--pearl-white);
+        }
+
+        .payment-method:hover {
+            border-color: var(--sage-green);
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .payment-method h4 {
+            font-size: 1.1rem;
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-method p {
+            color: var(--soft-taupe);
+            font-size: 0.9rem;
+        }
+
+        .cancel-btn {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            color: var(--soft-taupe);
+            border: 2px solid rgba(156, 175, 136, 0.3);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .cancel-btn:hover {
+            background: var(--warm-beige);
+            border-color: var(--sage-green);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: white;
+            padding: 3rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--sage-green) 0%, var(--muted-olive) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 0.7rem;
+            text-align: center;
+            line-height: 1;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: white;
+        }
+
+        .footer-description {
+            color: var(--soft-taupe);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .footer-location {
+            color: var(--soft-taupe);
+            font-size: 0.9rem;
+        }
+
+        .social-section {
+            text-align: center;
+        }
+
+        .social-section h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .instagram { background: linear-gradient(135deg, #E4405F, #C13584); }
+        .whatsapp { background: linear-gradient(135deg, #25D366, #128C7E); }
+        .facebook { background: linear-gradient(135deg, #1877F2, #42A5F5); }
+        .tiktok { background: linear-gradient(135deg, #FF0050, #FF4081); }
+
+        .social-link:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .social-description {
+            color: var(--soft-taupe);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(156, 175, 136, 0.2);
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: var(--soft-taupe);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+            
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .container {
+                padding: 0 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo-container">
+                    <div class="logo-circle">THE<br>THRIFT<br>SPOT</div>
+                    <div class="logo-text">The Thrift Spot</div>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Shop</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button class="cart-btn" onclick="toggleCart()">
+                    Cart (<span id="cart-count">0</span>)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Discover Sustainable Fashion</h1>
+                <p class="hero-subtitle">🌱 Sustainable • 💖 Preloved Wear • #Quality</p>
+                <p class="hero-description">Curated vintage treasures and preloved pieces from Lusaka, Zambia. Every item tells a story, every purchase makes a difference.</p>
+                <button class="cta-btn" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">
+                    Explore Collection
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Preloved Pieces</h2>
+                <p class="section-subtitle">Each piece is carefully selected and authenticated. From vintage dresses to contemporary accessories, find your next favorite item.</p>
+            </div>
+            <div class="product-grid" id="product-grid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart -->
+    <div class="cart" id="cart">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be added here -->
+        </div>
+        <button class="checkout-btn" onclick="showPaymentModal()">
+            Checkout ZMW <span id="cart-total">0.00</span>
+        </button>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="payment-modal" id="payment-modal">
+        <div class="payment-content">
+            <h3>Choose Payment Method</h3>
+            <div class="payment-methods">
+                <div class="payment-method" onclick="processPayment('mobile-money')">
+                    <h4>📱 Mobile Money</h4>
+                    <p>MTN, Airtel, Zamtel</p>
+                </div>
+                <div class="payment-method" onclick="processPayment('bank-card')">
+                    <h4>💳 Bank Card</h4>
+                    <p>Visa, Mastercard</p>
+                </div>
+                <div class="payment-method" onclick="processPayment('cash-delivery')">
+                    <h4>💵 Cash on Delivery</h4>
+                    <p>Pay when you receive</p>
+                </div>
+                <div class="payment-method" onclick="processPayment('bank-transfer')">
+                    <h4>🏦 Bank Transfer</h4>
+                    <p>Direct bank payment</p>
+                </div>
+            </div>
+            <button class="cancel-btn" onclick="closePaymentModal()">
+                Cancel
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-brand">
+                        <div class="footer-logo">THE<br>THRIFT<br>SPOT</div>
+                        <h3>The Thrift Spot</h3>
+                    </div>
+                    <p class="footer-description">
+                        Sustainable fashion and preloved treasures from Lusaka, Zambia. 
+                        Every piece tells a story, every purchase makes a difference.
+                    </p>
+                    <p class="footer-location">
+                        📍 Lusaka, Zambia<br>
+                        🌱 Sustainable • 💖 Preloved Wear • #Quality
+                    </p>
+                </div>
+                
+                <div class="social-section">
+                    <h4>Follow Our Journey</h4>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/thrift.spot_zm" target="_blank" class="social-link instagram">📷</a>
+                        <a href="#" target="_blank" class="social-link whatsapp">📱</a>
+                        <a href="#" target="_blank" class="social-link facebook">📘</a>
+                        <a href="#" target="_blank" class="social-link tiktok">🎵</a>
+                    </div>
+                    <p class="social-description">
+                        Stay connected for the latest arrivals and sustainable fashion tips!
+                    </p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 The Thrift Spot. Made with 💚 for sustainable fashion in Zambia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample products
+        const products = [
+            { 
+                id: 1, 
+                title: "Vintage Denim Jacket", 
+                price: 180, 
+                description: "Classic 90s style denim jacket in excellent condition. Perfect for layering." 
+            },
+            { 
+                id: 2, 
+                title: "Designer Handbag", 
+                price: 250, 
+                description: "Authentic preloved designer handbag with minimal wear. Genuine leather." 
+            },
+            { 
+                id: 3, 
+                title: "Retro Band T-Shirt", 
+                price: 85, 
+                description: "Original vintage band tee from the 80s. Soft cotton, great graphics." 
+            },
+            { 
+                id: 4, 
+                title: "Wool Cardigan", 
+                price: 120, 
+                description: "Cozy wool cardigan in earthy tones. Perfect for Lusaka's cool evenings." 
+            },
+            {
+                id: 5,
+                title: "Vintage Silk Scarf",
+                price: 95,
+                description: "Beautiful silk scarf with geometric patterns. A timeless accessory."
+            },
+            {
+                id: 6,
+                title: "High-Waisted Jeans",
+                price: 140,
+                description: "Premium quality high-waisted jeans. Sustainable fashion at its best."
+            }
+        ];
+
+        let cart = [];
+
+        // Load products
+        function loadProducts() {
+            const productGrid = document.getElementById('product-grid');
+            productGrid.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        📸 Photo Coming Soon
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">${product.title}</div>
+                        <div class="product-description">${product.description}</div>
+                        <div class="product-price">ZMW ${product.price}</div>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">
+                            Add to Cart
+                        </button>
+                    </div>
+                `;
+                productGrid.appendChild(productCard);
+            });
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartCount();
+            renderCart();
+            alert('Item added to cart! 🛒');
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+
+        // Render cart
+        function renderCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div style="text-align: center; padding: 3rem 2rem; color: #B8A99A;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🛍️</div>
+                        <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">Your cart is empty</p>
+                        <p style="font-size: 0.9rem;">Add some preloved treasures!</p>
+                    </div>
+                `;
+                cartTotal.textContent = '0.00';
+                return;
+            }
+            
+            cartItems.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">${item.title}</div>
+                        <div class="cart-item-details">ZMW ${item.price} × ${item.quantity} = ZMW ${(item.price * item.quantity).toFixed(2)}</div>
+                    </div>
+                    <button class="remove-btn" onclick="removeFromCart(${item.id})">
+                        Remove
+                    </button>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            cartTotal.textContent = total.toFixed(2);
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartCount();
+            renderCart();
+        }
+
+        // Toggle cart
+        function toggleCart() {
+            const cartElement = document.getElementById('cart');
+            cartElement.classList.toggle('active');
+            if (cartElement.classList.contains('active')) {
+                renderCart();
+            }
+        }
+
+        // Show payment modal
+        function showPaymentModal() {
+            if (cart.length === 0) {
+                alert('Your cart is empty! Add some items first.');
+                return;
+            }
+            document.getElementById('payment-modal').style.display = 'block';
+        }
+
+        // Close payment modal
+        function closePaymentModal() {
+            document.getElementById('payment-modal').style.display = 'none';
+        }
+
+        // Process payment
+        function processPayment(method) {
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const orderNumber = 'TS' + Date.now().toString().slice(-6);
+            
+            let message = '';
+            switch(method) {
+                case 'mobile-money':
+                    message = `Mobile Money Payment\n\nTotal: ZMW ${total.toFixed(2)}\nOrder: ${orderNumber}\n\n💳 Send payment to:\n📱 MTN: 097X XXX XXX\n📱 Airtel: 097X XXX XXX\n\nReference: ${orderNumber}\n\nWe'll confirm your order within 1 hour!`;
+                    break;
+                case 'bank-card':
+                    message = `Card Payment\n\nTotal: ZMW ${total.toFixed(2)}\nOrder: ${orderNumber}\n\n🔒 Redirecting to secure payment gateway...\n\nYour payment will be processed safely.`;
+                    break;
+                case 'cash-delivery':
+                    message = `Cash on Delivery\n\nTotal: ZMW ${total.toFixed(2)}\nOrder: ${orderNumber}\n\n📦 Your order will be delivered to your location.\n💵 Pay in cash when you receive your items.\n\nDelivery within Lusaka: 1-2 days`;
+                    break;
+                case 'bank-transfer':
+                    message = `Bank Transfer\n\nTotal: ZMW ${total.toFixed(2)}\nOrder: ${orderNumber}\n\n🏦 Transfer to:\nBank: First National Bank\nAccount: 62123456789\nName: The Thrift Spot\n\nReference: ${orderNumber}\n\nSend proof of payment via WhatsApp!`;
+                    break;
+            }
+            
+            alert(message);
+            
+            // Clear cart after payment
+            cart = [];
+            updateCartCount();
+            renderCart();
+            closePaymentModal();
+            toggleCart();
+        }
+
+        // Initialize when page loads
+        window.addEventListener('load', function() {
+            loadProducts();
+            updateCartCount();
+        });
+
+        // Smooth scrolling for navigation
+        document.addEventListener('click', function(e) {
+            if (e.target.matches('a[href^="#"]')) {
+                e.preventDefault();
+                const target = document.querySelector(e.target.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }
+        });
+
+        // Close cart when clicking outside
+        document.addEventListener('click', function(e) {
+            const cart = document.getElementById('cart');
+            const cartBtn = document.querySelector('.cart-btn');
+            
+            if (!cart.contains(e.target) && !cartBtn.contains(e.target) && cart.classList.contains('active')) {
+                toggleCart();
+            }
+        });
+
+        // Close modal when clicking outside
+        document.addEventListener('click', function(e) {
+            const modal = document.getElementById('payment-modal');
+            const modalContent = document.querySelector('.payment-content');
+            
+            if (modal.style.display === 'block' && !modalContent.contains(e.target)) {
+                closePaymentModal();
+            }
+        });
+    </script>
+</body>
+</html>
